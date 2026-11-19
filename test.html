@@ -19,6 +19,8 @@
             --warning-bg: #fffbeb;
             --warning-border: #fcd34d;
             --warning-text: #92400e;
+            --site-header-height: 105px;
+            --jump-bar-height: 60px;
         }
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
@@ -44,6 +46,17 @@
             align-items: center;
             gap: 12px;
             margin-bottom: 12px;
+        }
+        .header-icon-fallback {
+            display: none;
+            width: 70px;
+            height: 70px;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.18);
+            font-size: 2rem;
         }
         .site-header h1 {
             font-size: 1.3rem;
@@ -98,12 +111,20 @@
             justify-content: center;
             padding: 15px 20px 5px;
             position: sticky;
-            top: 105px; /* Adjust slightly based on header height */
+            top: var(--site-header-height);
             z-index: 990;
             background: var(--surface);
         }
         @media (max-width: 600px) {
-            .jump-bar { top: 120px; }
+            .jump-bar {
+                position: static;
+                flex-wrap: wrap;
+                padding: 10px 12px;
+            }
+            .jump-btn { flex: 1 1 calc(50% - 8px); }
+            .brand-section, .section-divider {
+                scroll-margin-top: calc(var(--site-header-height) + 12px);
+            }
         }
         .jump-btn {
             border: none;
@@ -119,6 +140,7 @@
         .jump-btn.qs { background: #1a56db; color: white; }
         .jump-btn.wp { background: #059669; color: white; }
         .jump-btn.qh { background: #0891b2; color: white; }
+        .jump-btn.video { background: #7c3aed; color: white; }
 
         /* ── CONTENT ── */
         .content-wrap {
@@ -135,18 +157,32 @@
             margin-bottom: 24px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
             border: 1px solid var(--border);
-            scroll-margin-top: 170px;
+            scroll-margin-top: calc(var(--site-header-height) + var(--jump-bar-height) + 12px);
         }
+        .brand-section.is-collapsed .brand-content { display: none; }
         .brand-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            width: 100%;
             font-size: 1.05rem;
             font-weight: 700;
             margin-bottom: 16px;
             padding-bottom: 10px;
             border-bottom: 2px solid var(--border);
+            border-top: 0;
+            border-left: 0;
+            border-right: 0;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
         }
+        .brand-heading { display: grid; gap: 3px; }
+        .brand-heading small { color: var(--text-muted); font-size: 0.75rem; font-weight: 500; }
+        .brand-header-right { display: flex; align-items: center; gap: 10px; }
+        .brand-chevron { font-size: 1.2rem; transition: transform 0.2s; }
+        .brand-section.is-collapsed .brand-chevron { transform: rotate(-90deg); }
+        .brand-header:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
         .brand-header.qs { color: #1a56db; border-color: #e0e7ff; }
         .brand-header.wp { color: #059669; border-color: #d1fae5; }
         .brand-header.qh { color: #0891b2; border-color: #cffafe; }
@@ -184,6 +220,22 @@
         
         .machine-pill.qs-pill:hover:not(.active) { border-color: #1a56db; color: #1a56db; }
         .machine-pill.wp-pill:hover:not(.active) { border-color: #059669; color: #059669; }
+        .mobile-machine-select { display: none; }
+        @media (max-width: 600px) {
+            .machine-pills { display: none; }
+            .mobile-machine-select {
+                display: block;
+                width: 100%;
+                margin: 0 0 12px;
+                padding: 10px 12px;
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                background: white;
+                color: var(--text-main);
+            }
+            .brand-header { font-size: 0.98rem; }
+            .brand-section { padding: 13px; margin-bottom: 14px; }
+        }
 
         /* ── SECTION DIVIDER (For Video Area) ── */
         .section-divider {
@@ -191,6 +243,7 @@
             align-items: center;
             gap: 10px;
             margin: 32px 0 14px;
+            scroll-margin-top: calc(var(--site-header-height) + var(--jump-bar-height) + 12px);
         }
         .section-divider h2 {
             font-size: 1rem;
@@ -215,11 +268,45 @@
         }
 
         /* ── VIDEO CARDS ── */
+        .video-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .video-controls input, .video-controls select {
+            min-width: 0;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            color: var(--text-main);
+        }
+        .video-controls input { flex: 1; }
+        .video-controls select { width: 190px; }
+        .video-status { color: var(--text-muted); font-size: 0.85rem; margin: 0 0 10px; }
+        .video-load-more {
+            display: block;
+            margin: 16px auto 0;
+            padding: 10px 24px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .video-load-more[hidden] { display: none; }
+        @media (max-width: 600px) {
+            .video-controls { flex-direction: column; }
+            .video-controls select { width: 100%; }
+        }
         .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         @media (max-width: 600px) { .video-grid { grid-template-columns: 1fr; } }
 
         .video-card {
             background: white;
+            color: var(--text-main);
+            text-decoration: none;
             border: 1.5px solid var(--border);
             border-radius: 12px;
             padding: 12px 14px;
@@ -233,6 +320,10 @@
             transform: translateY(-2px);
             box-shadow: 0 6px 18px rgba(26,86,219,0.12);
             border-color: var(--primary);
+        }
+        .video-card:focus-visible, .video-load-more:focus-visible, .jump-btn:focus-visible {
+            outline: 3px solid #f59e0b;
+            outline-offset: 2px;
         }
         .video-card-title {
             font-size: 0.88rem;
@@ -377,7 +468,8 @@
 
 <header class="site-header" id="siteHeader">
     <div class="header-top">
-        <img src="image/Designer.png" alt="icon" style="width: 70px; height: 70px; border-radius: 6px; object-fit: cover;">
+        <img src="image/Designer.png" alt="維修技師工具圖示" style="width: 70px; height: 70px; border-radius: 6px; object-fit: cover;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <span class="header-icon-fallback" aria-hidden="true">🔧</span>
         <div>
             <h1>維修技師工具</h1>
             <div class="subtitle">千山 ／ 惟品 ／ 全戶軟水 · 異常情形與影片教學</div>
@@ -394,46 +486,74 @@
     <button class="jump-btn qs" onclick="document.getElementById('sec-qs').scrollIntoView()">🏭 千山</button>
     <button class="jump-btn wp" onclick="document.getElementById('sec-wp').scrollIntoView()">💧 惟品</button>
     <button class="jump-btn qh" onclick="document.getElementById('sec-qh').scrollIntoView()">🌊 全戶軟水</button>
+    <button class="jump-btn video" onclick="document.getElementById('sec-videos').scrollIntoView()">🎬 影片教學</button>
 </div>
 
 <div class="content-wrap">
 
-    <div class="brand-section" id="sec-qs">
-        <div class="brand-header qs">
-            <span>🏭 千山 — 機台異常情形、維修建議</span>
-            <span class="brand-badge" id="qs-badge">0</span>
+    <div class="brand-section is-collapsed" id="sec-qs">
+        <button class="brand-header qs" type="button" aria-expanded="false" aria-controls="qs-content" onclick="toggleBrandSection('sec-qs')">
+            <span class="brand-heading"><span>🏭 千山</span><small>機台異常情形與維修建議</small></span>
+            <span class="brand-header-right"><span class="brand-badge" id="qs-badge">0</span><span class="brand-chevron" aria-hidden="true">⌄</span></span>
+        </button>
+        <div class="brand-content" id="qs-content">
+            <div class="machine-pills" id="qs-pills">
+                <button class="machine-pill qs-pill active" data-machine="all" onclick="filterMachine(this,'qs')">全部機台</button>
+            </div>
+            <select class="mobile-machine-select" id="qs-mobile-machine" aria-label="選擇千山機型">
+                <option value="all">全部機台</option>
+            </select>
+            <div id="qs-list"></div>
         </div>
-        <div class="machine-pills" id="qs-pills">
-            <button class="machine-pill qs-pill active" data-machine="all" onclick="filterMachine(this,'qs')">全部機台</button>
-        </div>
-        <div id="qs-list"></div>
     </div>
 
-    <div class="brand-section" id="sec-wp">
-        <div class="brand-header wp">
-            <span>💧 惟品 — 機台異常情形、維修建議</span>
-            <span class="brand-badge" id="wp-badge">0</span>
+    <div class="brand-section is-collapsed" id="sec-wp">
+        <button class="brand-header wp" type="button" aria-expanded="false" aria-controls="wp-content" onclick="toggleBrandSection('sec-wp')">
+            <span class="brand-heading"><span>💧 惟品</span><small>機台異常情形與維修建議</small></span>
+            <span class="brand-header-right"><span class="brand-badge" id="wp-badge">0</span><span class="brand-chevron" aria-hidden="true">⌄</span></span>
+        </button>
+        <div class="brand-content" id="wp-content">
+            <div class="machine-pills" id="wp-pills">
+                <button class="machine-pill wp-pill active" data-machine="all" onclick="filterMachine(this,'wp')">全部機台</button>
+            </div>
+            <select class="mobile-machine-select" id="wp-mobile-machine" aria-label="選擇惟品機型">
+                <option value="all">全部機台</option>
+            </select>
+            <div id="wp-list"></div>
         </div>
-        <div class="machine-pills" id="wp-pills">
-            <button class="machine-pill wp-pill active" data-machine="all" onclick="filterMachine(this,'wp')">全部機台</button>
-        </div>
-        <div id="wp-list"></div>
     </div>
 
-    <div class="brand-section" id="sec-qh">
-        <div class="brand-header qh">
-            <span>🌊 全戶軟水 — 異常情形說明</span>
-            <span class="brand-badge" id="qh-badge">0</span>
+    <div class="brand-section is-collapsed" id="sec-qh">
+        <button class="brand-header qh" type="button" aria-expanded="false" aria-controls="qh-content" onclick="toggleBrandSection('sec-qh')">
+            <span class="brand-heading"><span>🌊 全戶軟水</span><small>異常情形說明</small></span>
+            <span class="brand-header-right"><span class="brand-badge" id="qh-badge">0</span><span class="brand-chevron" aria-hidden="true">⌄</span></span>
+        </button>
+        <div class="brand-content" id="qh-content">
+            <div id="qh-list"></div>
         </div>
-        <div id="qh-list"></div>
     </div>
 
-    <div class="section-divider">
+    <div class="section-divider" id="sec-videos">
         <h2>🎬 影片教學</h2>
-        <span class="section-badge" id="videoBadge">721</span>
+        <span class="section-badge" id="videoBadge">723</span>
         <hr>
     </div>
+    <div class="video-controls">
+        <input type="search" id="videoSearchInput" aria-label="搜尋影片標題" placeholder="搜尋影片標題，例如 TK-8000 韌體">
+        <select id="videoCategory" aria-label="篩選影片機型或主題">
+            <option value="all">全部影片</option>
+            <option value="tk">TK-8000／TK-9000</option>
+            <option value="heatpure">HeatPure</option>
+            <option value="wst">WST／全戶軟水</option>
+            <option value="wp">惟品 WS／WD</option>
+            <option value="9833">9833／9933</option>
+            <option value="rfx">RFX</option>
+            <option value="other">其他影片</option>
+        </select>
+    </div>
+    <div class="video-status" id="videoStatus" role="status" aria-live="polite"></div>
     <div class="video-grid" id="videoList"></div>
+    <button class="video-load-more" id="videoLoadMore" type="button" hidden>顯示更多影片</button>
 
 </div>
 
@@ -455,6 +575,7 @@ Object.entries(repairData).forEach(([machine, items]) => {
 
 let currentQsMachine = 'all';
 let currentWpMachine = 'all';
+let previousGlobalQuery = '';
 
 // 動態生成機台篩選按鈕，資料來源的工作表名稱會直接對應到機台。
 const qsPills = document.getElementById('qs-pills');
@@ -469,15 +590,42 @@ Object.keys(repairData).forEach(name => {
     btn.onclick = function() { filterMachine(this, brand); };
     if (brand === 'qs') qsPills.appendChild(btn);
     if (brand === 'wp') wpPills.appendChild(btn);
+    const option = document.createElement('option');
+    option.value = name;
+    option.textContent = name;
+    document.getElementById(`${brand}-mobile-machine`).appendChild(option);
 });
 
 function filterMachine(btn, brand) {
-    if (brand === 'qs') currentQsMachine = btn.dataset.machine;
-    if (brand === 'wp') currentWpMachine = btn.dataset.machine;
+    filterMachineByName(btn.dataset.machine, brand);
+}
+
+function filterMachineByName(machine, brand) {
+    if (brand === 'qs') currentQsMachine = machine;
+    if (brand === 'wp') currentWpMachine = machine;
     document.querySelectorAll(`.${brand}-pill`).forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    [...document.querySelectorAll(`.${brand}-pill`)].find(button => button.dataset.machine === machine)?.classList.add('active');
+    const mobileSelect = document.getElementById(`${brand}-mobile-machine`);
+    if (mobileSelect) mobileSelect.value = machine;
     doSearch(document.getElementById('searchInput').value.trim());
 }
+
+function setBrandExpanded(sectionId, expanded) {
+    const section = document.getElementById(sectionId);
+    const header = section?.querySelector('.brand-header');
+    if (!section || !header) return;
+    section.classList.toggle('is-collapsed', !expanded);
+    header.setAttribute('aria-expanded', String(expanded));
+}
+
+function toggleBrandSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+    setBrandExpanded(sectionId, section.classList.contains('is-collapsed'));
+}
+
+document.getElementById('qs-mobile-machine').addEventListener('change', event => filterMachineByName(event.target.value, 'qs'));
+document.getElementById('wp-mobile-machine').addEventListener('change', event => filterMachineByName(event.target.value, 'wp'));
 function esc(str) {
     if (!str) return '';
     return str.replace(/[&<>"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[m]);
@@ -500,6 +648,45 @@ function highlight(text, kw) {
         m => `<span class="keyword-highlight">${m}</span>`);
 }
 
+const VIDEO_PAGE_SIZE = 24;
+let visibleVideoCount = VIDEO_PAGE_SIZE;
+let currentVideoResults = [];
+let currentVideoHighlight = '';
+let currentRepairCount = 0;
+const videoCategoryMatchers = {
+    tk: /TK[\s-]*8000|TK[\s-]*9000/i,
+    heatpure: /HeatPure/i,
+    wst: /WST|全戶軟水/i,
+    wp: /惟品|\b(?:WS|WD)[- ]?[12]\b/i,
+    '9833': /9833|9933/i,
+    rfx: /RFX/i
+};
+
+function updateVideoResults(globalQuery) {
+    const localQuery = document.getElementById('videoSearchInput').value.trim();
+    const category = document.getElementById('videoCategory').value;
+    const normalize = text => String(text || '').toLowerCase().replace(/[\s　]+/g, '');
+    const keywords = [...getKeywords(globalQuery), ...getKeywords(localQuery)].map(normalize);
+    const categoryMatch = title => {
+        if (category === 'all') return true;
+        if (category === 'other') return !Object.values(videoCategoryMatchers).some(pattern => pattern.test(title));
+        return videoCategoryMatchers[category]?.test(title) || false;
+    };
+
+    currentVideoResults = uniqueVideoData.filter(video => {
+        const title = normalize(video.title);
+        return keywords.every(keyword => title.includes(keyword)) && categoryMatch(video.title);
+    });
+    currentVideoHighlight = [globalQuery, localQuery].filter(Boolean).join(' ');
+    renderVideos(currentVideoResults, currentVideoHighlight);
+    document.getElementById('videoBadge').textContent = currentVideoResults.length;
+
+    const total = currentVideoResults.length + currentRepairCount;
+    document.getElementById('resultCount').textContent = globalQuery
+        ? `找到 ${total} 筆（影片 ${currentVideoResults.length} 筆 ＋ 維修建議 ${currentRepairCount} 筆）`
+        : `影片 ${currentVideoResults.length} 筆 ／ 維修建議 ${currentRepairCount} 筆`;
+}
+
 // 3. 執行搜尋與分流渲染
 function doSearch(kw) {
     const normalizeSearchText = text => String(text || '').toLowerCase().replace(/[\s　]+/g, '');
@@ -509,7 +696,6 @@ function doSearch(kw) {
         return keywords.every(k => normalizedText.includes(k));
     };
 
-    const filteredVideos = videoData.filter(v => keywords.length === 0 || matchesAllKeywords(v.title.toLowerCase()));
     const qsItems = [];
     const wpItems = [];
     const qhItems = [];
@@ -527,7 +713,6 @@ function doSearch(kw) {
         else if (r.brand === 'qh') qhItems.push(r);
     });
 
-    renderVideos(filteredVideos, kw);
     renderRepairList('qs-list', qsItems, kw, 'qs');
     renderRepairList('wp-list', wpItems, kw, 'wp');
     renderRepairList('qh-list', qhItems, kw, 'qh');
@@ -535,37 +720,54 @@ function doSearch(kw) {
     document.getElementById('qs-badge').textContent = qsItems.length;
     document.getElementById('wp-badge').textContent = wpItems.length;
     document.getElementById('qh-badge').textContent = qhItems.length;
-    document.getElementById('videoBadge').textContent = filteredVideos.length;
-
-    const totalRepair = qsItems.length + wpItems.length + qhItems.length;
-    const total = filteredVideos.length + totalRepair;
-    document.getElementById('resultCount').textContent = kw
-        ? `找到 ${total} 筆（影片 ${filteredVideos.length} 筆 ＋ 維修建議 ${totalRepair} 筆）`
-        : `影片 ${filteredVideos.length} 筆 ／ 維修建議 ${totalRepair} 筆`;
+    currentRepairCount = qsItems.length + wpItems.length + qhItems.length;
+    if (kw !== previousGlobalQuery) {
+        if (kw) {
+            setBrandExpanded('sec-qs', qsItems.length > 0);
+            setBrandExpanded('sec-wp', wpItems.length > 0);
+            setBrandExpanded('sec-qh', qhItems.length > 0);
+        } else if (previousGlobalQuery) {
+            setBrandExpanded('sec-qs', false);
+            setBrandExpanded('sec-wp', false);
+            setBrandExpanded('sec-qh', false);
+        }
+        previousGlobalQuery = kw;
+    }
+    updateVideoResults(kw);
 }
 // 渲染影片
 function renderVideos(items, kw) {
     const list = document.getElementById('videoList');
+    const shown = Math.min(visibleVideoCount, items.length);
+    document.getElementById('videoStatus').textContent = `顯示 ${shown}／${items.length} 部影片`;
+    const loadMore = document.getElementById('videoLoadMore');
+    loadMore.hidden = shown >= items.length;
+    loadMore.textContent = `顯示更多影片（剩餘 ${items.length - shown} 部）`;
     if (items.length === 0) {
         list.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="icon">🎬</div>無符合的影片</div>';
         return;
     }
     list.innerHTML = '';
-    items.forEach(item => {
+    const fragment = document.createDocumentFragment();
+    items.slice(0, shown).forEach(item => {
         const title = kw ? highlight(item.title, kw) : esc(item.title);
-        const card = document.createElement('div');
+        const card = document.createElement('a');
         card.className = 'video-card';
-        card.onclick = () => window.open(item.url, '_blank');
+        card.href = item.url;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.setAttribute('aria-label', `觀看影片：${item.title}`);
         card.innerHTML = `
             <div class="flex-grow-1">
                 <div class="video-card-title">${title}</div>
-                <div class="video-card-sub">點擊觀看 ▶</div>
+                <div class="video-card-sub">開啟 YouTube ▶</div>
             </div>
             <svg class="yt-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
                 <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.007 2.007 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.007 2.007 0 0 1-1.415-1.42c-.314-1.16-.334-5.569-.334-6.18V6.5c0-.57.012-4.957.334-6.181a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A99.788 99.788 0 0 1 7.858 2h.193zM6.4 5.209v4.818l4.157-2.408L6.4 5.209z"/>
             </svg>`;
-        list.appendChild(card);
+        fragment.appendChild(card);
     });
+    list.appendChild(fragment);
 }
 
 // 4. 渲染各自的維修清單
@@ -667,12 +869,67 @@ function renderRepairList(containerId, items, kw, brand) {
     });
 }
 
-// 綁定搜尋框並初始化
+// 搜尋、篩選與手機版固定導覽列
+let globalSearchTimer;
 document.getElementById('searchInput').addEventListener('input', e => {
-    doSearch(e.target.value.trim());
+    clearTimeout(globalSearchTimer);
+    const query = e.target.value.trim();
+    globalSearchTimer = setTimeout(() => {
+        visibleVideoCount = VIDEO_PAGE_SIZE;
+        doSearch(query);
+    }, 150);
+});
+document.getElementById('searchInput').addEventListener('keydown', event => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    clearTimeout(globalSearchTimer);
+    const query = event.currentTarget.value.trim();
+    visibleVideoCount = VIDEO_PAGE_SIZE;
+    doSearch(query);
+    if (!query) return;
+    const firstOpenSection = ['sec-qs', 'sec-wp', 'sec-qh']
+        .map(id => document.getElementById(id))
+        .find(section => !section.classList.contains('is-collapsed'));
+    const target = firstOpenSection || (currentVideoResults.length ? document.getElementById('sec-videos') : null);
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
+let videoSearchTimer;
+document.getElementById('videoSearchInput').addEventListener('input', () => {
+    clearTimeout(videoSearchTimer);
+    videoSearchTimer = setTimeout(() => {
+        visibleVideoCount = VIDEO_PAGE_SIZE;
+        updateVideoResults(document.getElementById('searchInput').value.trim());
+    }, 150);
+});
+document.getElementById('videoCategory').addEventListener('change', () => {
+    visibleVideoCount = VIDEO_PAGE_SIZE;
+    updateVideoResults(document.getElementById('searchInput').value.trim());
+});
+document.getElementById('videoLoadMore').addEventListener('click', () => {
+    visibleVideoCount += VIDEO_PAGE_SIZE;
+    renderVideos(currentVideoResults, currentVideoHighlight);
+});
+
+function updateStickyOffsets() {
+    const headerHeight = Math.ceil(document.getElementById('siteHeader').getBoundingClientRect().height);
+    const jumpBarHeight = Math.ceil(document.querySelector('.jump-bar').getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--site-header-height', `${headerHeight}px`);
+    document.documentElement.style.setProperty('--jump-bar-height', `${jumpBarHeight}px`);
+}
+window.addEventListener('resize', updateStickyOffsets);
+if ('ResizeObserver' in window) {
+    const stickyObserver = new ResizeObserver(updateStickyOffsets);
+    stickyObserver.observe(document.getElementById('siteHeader'));
+    stickyObserver.observe(document.querySelector('.jump-bar'));
+}
+updateStickyOffsets();
+
 videoData.unshift(
+    {"title":"9833與9933出水不順或是出水小以及不出水排氣阻作業流程說明","url":"https://youtube.com/shorts/Qrs16_M2TSo"},
+    {"title":"備用水源安裝方式說明","url":"https://youtube.com/shorts/Loe2mDr04Nw"},
+    {"title":"TK-8000 TK-9000 龍頭混水功能韌體40版與無混水功能韌體32版差異說明","url":"https://youtu.be/U01YxpbrJgs"},
+    {"title":"TK-8000 / TK-9000 機台發生通訊異常（EH ERR）改善方案","url":"https://youtu.be/xtUpURWSlXg"},
     {"title":"TK-8000 TK-9000料件更換影片:15A帶線保險絲更換","url":"https://youtu.be/i_fovxUhCo4"},
     {"title":"TK-8000 TK-9000料件更換影片:流量計更換","url":"https://youtube.com/shorts/sRqiIwtraBI"},
     {"title":"WS2 面板上蓋更換後注意事項漏光","url":"https://youtube.com/shorts/g7vnonEET04"},
@@ -810,6 +1067,13 @@ videoData.unshift(
   }
 
 );
+
+const seenVideoUrls = new Set();
+const uniqueVideoData = videoData.filter(video => {
+    if (seenVideoUrls.has(video.url)) return false;
+    seenVideoUrls.add(video.url);
+    return true;
+});
 
 doSearch('');
 // ====== 替換到這裡結束 ======

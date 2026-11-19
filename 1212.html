@@ -1767,6 +1767,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                         modelCard.classList.add('hidden-field');
                     } else if (item === '維修') {
                         detailSelect.innerHTML += '<option value="一般維修">一般維修</option>';
+                        detailSelect.innerHTML += '<option value="維修覆機">維修覆機</option>';
                         detailSelect.innerHTML += '<option value="全戶維修">全戶維修</option>';
                         detailSelect.innerHTML += '<option value="取消">取消</option>';
                         detailCard.classList.remove('hidden-field');
@@ -1796,7 +1797,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                         // 惟品維修:先選服務細項
                         detailSelect.innerHTML += '<option value="維修">客戶處維修</option>';
                         detailSelect.innerHTML += '<option value="店修">門市店內維修</option>';
-                        detailSelect.innerHTML += '<option value="拖修">拖修</option>';
+                        detailSelect.innerHTML += '<option value="拆機店修">拆機店修</option>';
                         detailSelect.innerHTML += '<option value="維修覆機">維修覆機</option>';
                         detailSelect.innerHTML += '<option value="更換面板">更換面板</option>';
                         detailSelect.innerHTML += '<option value="換機">換機</option>';
@@ -1890,7 +1891,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                             modelSelect.innerHTML += '<option value="WD1">WD1</option>';
                             modelSelect.innerHTML += '<option value="WS1">WS1</option>';
                             modelCard.classList.remove('hidden-field');
-                        } else if (detailValue === '拖修') {
+                        } else if (detailValue === '拆機店修') {
                             modelSelect.innerHTML += '<option value="WS2-C">WS2-C</option>';
                             modelSelect.innerHTML += '<option value="WS2-H">WS2-H</option>';
                             modelSelect.innerHTML += '<option value="WD2-C">WD2-C</option>';
@@ -2041,7 +2042,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                         ]);
                     }
                 } else if (item === '維修') {
-                    if (detail === '一般維修') {
+                    if (detail === '一般維修' || detail === '維修覆機') {
                         currentRequiredIds = [...qsRepairRequired];
                         showCards([
                             'card-name', 'card-invoice-number', 'card-machine-serial', 'card-service-date', 'card-customer', 'card-photo-upload',
@@ -2643,8 +2644,8 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                             'card-wp-note'
                         ]);
 
-                    } else if (currentServiceDetail === '拖修' && currentModel === 'WS2-C') {
-                        // 拖修-WS2-C
+                    } else if (currentServiceDetail === '拆機店修' && currentModel === 'WS2-C') {
+                        // 拆機店修-WS2-C
                         currentRequiredIds = [];
                         showCards([
                             'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type', 'card-photo-upload',
@@ -2663,8 +2664,8 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                         document.getElementById('temp-100').style.display = 'flex';
                         document.getElementById('temp-35').style.display = 'flex';
                         document.getElementById('temp-10').style.display = 'flex';
-                    } else if (currentServiceDetail === '拖修' && currentModel === 'WS2-H') {
-                        // 拖修-WS2-H
+                    } else if (currentServiceDetail === '拆機店修' && currentModel === 'WS2-H') {
+                        // 拆機店修-WS2-H
                         currentRequiredIds = [];
                         showCards([
                             'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type', 'card-photo-upload',
@@ -2683,8 +2684,8 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                         document.getElementById('temp-100').style.display = 'flex';
                         document.getElementById('temp-35').style.display = 'flex';
                         document.getElementById('temp-10').style.display = 'none';
-                    } else if (currentServiceDetail === '拖修' && currentModel === 'WD2-C') {
-                        // 拖修-WD2-C
+                    } else if (currentServiceDetail === '拆機店修' && currentModel === 'WD2-C') {
+                        // 拆機店修-WD2-C
                         currentRequiredIds = [];
                         showCards([
                             'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type', 'card-photo-upload',
@@ -2701,8 +2702,8 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                         document.getElementById('temp-100').style.display = 'flex';
                         document.getElementById('temp-35').style.display = 'flex';
                         document.getElementById('temp-10').style.display = 'flex';
-                    } else if (currentServiceDetail === '拖修' && currentModel === 'WD1') {
-                        // 拖修-WD1
+                    } else if (currentServiceDetail === '拆機店修' && currentModel === 'WD1') {
+                        // 拆機店修-WD1
                         currentRequiredIds = [];
                         showCards([
                             'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type', 'card-photo-upload',
@@ -2719,8 +2720,8 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                         document.getElementById('temp-100').style.display = 'flex';
                         document.getElementById('temp-35').style.display = 'flex';
                         document.getElementById('temp-10').style.display = 'flex';
-                    } else if (currentServiceDetail === '拖修' && currentModel === 'WS1') {
-                        // 拖修-WS1(新增)
+                    } else if (currentServiceDetail === '拆機店修' && currentModel === 'WS1') {
+                        // 拆機店修-WS1(新增)
                         currentRequiredIds = [];
                         showCards([
                             'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type', 'card-photo-upload',
@@ -2736,7 +2737,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                         document.getElementById('temp-35').style.display = 'flex';
                         document.getElementById('temp-10').style.display = 'none';
                     } else if (currentServiceDetail === '維修覆機' && currentModel === 'WS2-C') {
-                        // 拖修-WS2-C
+                        // 拆機店修-WS2-C
                         currentRequiredIds = [];
                         showCards([
                             'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type', 'card-photo-upload',
@@ -2756,7 +2757,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                         document.getElementById('temp-35').style.display = 'flex';
                         document.getElementById('temp-10').style.display = 'flex';
                     } else if (currentServiceDetail === '維修覆機' && currentModel === 'WS2-H') {
-                        // 拖修-WS2-H
+                        // 拆機店修-WS2-H
                         currentRequiredIds = [];
                         showCards([
                             'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type', 'card-photo-upload',
@@ -2776,7 +2777,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                         document.getElementById('temp-35').style.display = 'flex';
                         document.getElementById('temp-10').style.display = 'none';
                     } else if (currentServiceDetail === '維修覆機' && currentModel === 'WD2-C') {
-                        // 拖修-WD2-C
+                        // 拆機店修-WD2-C
                         currentRequiredIds = [];
                         showCards([
                             'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type', 'card-photo-upload',
@@ -2794,7 +2795,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                         document.getElementById('temp-35').style.display = 'flex';
                         document.getElementById('temp-10').style.display = 'flex';
                     } else if (currentServiceDetail === '維修覆機' && currentModel === 'WD1') {
-                        // 拖修-WD1
+                        // 拆機店修-WD1
                         currentRequiredIds = [];
                         showCards([
                             'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type', 'card-photo-upload',
@@ -2813,7 +2814,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                         // 👇 一樣將 10°C 設為隱藏
                         document.getElementById('temp-10').style.display = 'none';
                     } else if (currentServiceDetail === '維修覆機' && currentModel === 'WS1') {
-                        // 拖修-WS1(新增)
+                        // 拆機店修-WS1(新增)
                         currentRequiredIds = [];
                         showCards([
                             'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type', 'card-photo-upload',
@@ -4465,7 +4466,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                 detailSelect.innerHTML += '<option value="一般裝機">一般裝機</option><option value="加熱機型裝機">加熱機型裝機</option><option value="全戶裝機">全戶裝機</option><option value="取消">取消</option>';
                 detailCard.classList.remove('hidden-field'); modelCard.classList.add('hidden-field');
             } else if (item === '維修') {
-                detailSelect.innerHTML += '<option value="一般維修">一般維修</option><option value="加熱機型維修">加熱機型維修</option><option value="全戶維修">全戶維修</option><option value="門市店內維修">門市店內維修</option><option value="拖修">拖修</option><option value="取消">取消</option>';
+                detailSelect.innerHTML += '<option value="一般維修">一般維修</option><option value="維修覆機">維修覆機</option><option value="加熱機型維修">加熱機型維修</option><option value="全戶維修">全戶維修</option><option value="門市店內維修">門市店內維修</option><option value="拆機店修">拆機店修</option><option value="取消">取消</option>';
                 detailCard.classList.remove('hidden-field'); modelCard.classList.add('hidden-field');
             } else if (item === '售服') {
                 detailSelect.innerHTML += '<option value="一般場勘">一般場勘</option><option value="全戶場勘">全戶場勘</option><option value="空值">空值(手動輸入)</option><option value="取消">取消</option>';
@@ -4479,7 +4480,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                 detailSelect.innerHTML += '<option value="裝機">裝機</option><option value="新機異常">新機異常</option><option value="升級裝機">升級裝機</option><option value="取消">取消</option>';
                 detailCard.classList.remove('hidden-field'); modelCard.classList.add('hidden-field');
             } else if (item === '維修') {
-                detailSelect.innerHTML += '<option value="維修">客戶處維修</option><option value="店修">門市店內維修</option><option value="拖修">拖修</option><option value="維修覆機">維修覆機</option><option value="更換面板">更換面板</option><option value="換機">換機</option><option value="取消">取消</option>';
+                detailSelect.innerHTML += '<option value="維修">客戶處維修</option><option value="店修">門市店內維修</option><option value="拆機店修">拆機店修</option><option value="維修覆機">維修覆機</option><option value="更換面板">更換面板</option><option value="換機">換機</option><option value="取消">取消</option>';
                 detailCard.classList.remove('hidden-field'); modelCard.classList.add('hidden-field');
             } else if (item === '售服') {
                 detailSelect.innerHTML += '<option value="更換濾芯">更換濾芯</option><option value="拆機">拆機</option><option value="重裝機">重裝機</option><option value="手動輸入">手動輸入</option><option value="場勘">場勘</option><option value="取消">取消</option>';
@@ -4613,7 +4614,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                 ]);
             }
         } else if (item === '維修') {
-            if (detail === '一般維修') {
+            if (detail === '一般維修' || detail === '維修覆機') {
                 currentRequiredIds = [...qsRepairRequired];
                 showCards([
                     'card-name', 'card-invoice-number','card-machine-serial', 'card-service-date', 'card-customer','card-photo-upload',                   
@@ -4655,7 +4656,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                     'card-repair-reason', 'card-actual-reason', 'card-handling',
                     'card-inspection-result', 'card-name', 'card-wp-note',
                 ]);
-            } else if (detail === '拖修') {
+            } else if (detail === '拆機店修') {
                 currentRequiredIds = ['card-name', 'card-service-date', 'card-customer', 'card-phone'];
                 showCards([
                     'card-name', 'card-invoice-number', 'card-service-date', 'card-customer',' card-machine-serial' , 'card-photo-upload',                       
@@ -5312,8 +5313,8 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                     'card-wp-note'
                 ]);
 
-            } else if (currentServiceDetail === '拖修' && currentModel === 'WS2-C') {
-                // 拖修-WS2-C
+            } else if (currentServiceDetail === '拆機店修' && currentModel === 'WS2-C') {
+                // 拆機店修-WS2-C
                 currentRequiredIds = [];
                 showCards([
                     'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type','card-photo-upload',
@@ -5332,8 +5333,8 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                 document.getElementById('temp-100').style.display = 'flex';
                 document.getElementById('temp-35').style.display = 'flex';
                 document.getElementById('temp-10').style.display = 'flex';
-            } else if (currentServiceDetail === '拖修' && currentModel === 'WS2-H') {
-                // 拖修-WS2-H
+            } else if (currentServiceDetail === '拆機店修' && currentModel === 'WS2-H') {
+                // 拆機店修-WS2-H
                 currentRequiredIds = [];
                 showCards([
                     'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type','card-photo-upload',
@@ -5352,8 +5353,8 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                 document.getElementById('temp-100').style.display = 'flex';
                 document.getElementById('temp-35').style.display = 'flex';
                 document.getElementById('temp-10').style.display = 'none';
-            } else if (currentServiceDetail === '拖修' && currentModel === 'WD2-C') {
-                // 拖修-WD2-C
+            } else if (currentServiceDetail === '拆機店修' && currentModel === 'WD2-C') {
+                // 拆機店修-WD2-C
                 currentRequiredIds = [];
                 showCards([
                     'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type','card-photo-upload',
@@ -5370,8 +5371,8 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                 document.getElementById('temp-100').style.display = 'flex';
                 document.getElementById('temp-35').style.display = 'flex';
                 document.getElementById('temp-10').style.display = 'flex';
-            } else if (currentServiceDetail === '拖修' && currentModel === 'WD1') {
-                // 拖修-WD1
+            } else if (currentServiceDetail === '拆機店修' && currentModel === 'WD1') {
+                // 拆機店修-WD1
                 currentRequiredIds = [];
                 showCards([
                     'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type','card-photo-upload',
@@ -5388,8 +5389,8 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                 document.getElementById('temp-100').style.display = 'flex';
                 document.getElementById('temp-35').style.display = 'flex';
                 document.getElementById('temp-10').style.display = 'flex';
-            } else if (currentServiceDetail === '拖修' && currentModel === 'WS1') {
-                // 拖修-WS1(新增)
+            } else if (currentServiceDetail === '拆機店修' && currentModel === 'WS1') {
+                // 拆機店修-WS1(新增)
                 currentRequiredIds = [];
                 showCards([
                     'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type','card-photo-upload',
@@ -5405,7 +5406,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                 document.getElementById('temp-35').style.display = 'flex';
                 document.getElementById('temp-10').style.display = 'none';
             }else if (currentServiceDetail === '維修覆機' && currentModel === 'WS2-C') {
-                // 拖修-WS2-C
+                // 拆機店修-WS2-C
                 currentRequiredIds = [];
                 showCards([
                     'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type','card-photo-upload',
@@ -5425,7 +5426,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                 document.getElementById('temp-35').style.display = 'flex';
                 document.getElementById('temp-10').style.display = 'flex';
             } else if (currentServiceDetail === '維修覆機' && currentModel === 'WS2-H') {
-                // 拖修-WS2-H
+                // 拆機店修-WS2-H
                 currentRequiredIds = [];
                 showCards([
                     'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type','card-photo-upload',
@@ -5445,7 +5446,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                 document.getElementById('temp-35').style.display = 'flex';
                 document.getElementById('temp-10').style.display = 'none';
             } else if (currentServiceDetail === '維修覆機' && currentModel === 'WD2-C') {
-                // 拖修-WD2-C
+                // 拆機店修-WD2-C
                 currentRequiredIds = [];
                 showCards([
                     'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type','card-photo-upload',
@@ -5463,7 +5464,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                 document.getElementById('temp-35').style.display = 'flex';
                 document.getElementById('temp-10').style.display = 'flex';
             } else if (currentServiceDetail === '維修覆機' && currentModel === 'WD1') {
-                // 拖修-WD1
+                // 拆機店修-WD1
                 currentRequiredIds = [];
                 showCards([
                     'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type','card-photo-upload',
@@ -5482,7 +5483,7 @@ async function uploadInChunks(file, data, btn, fileIndex) {
                 // 👇 一樣將 10°C 設為隱藏
                 document.getElementById('temp-10').style.display = 'none';
             } else if (currentServiceDetail === '維修覆機' && currentModel === 'WS1') {
-                // 拖修-WS1(新增)
+                // 拆機店修-WS1(新增)
                 currentRequiredIds = [];
                 showCards([
                     'card-name', 'card-service-date', 'card-invoice-number', 'card-machine-type','card-photo-upload',
