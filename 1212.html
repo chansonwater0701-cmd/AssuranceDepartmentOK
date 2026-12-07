@@ -4513,9 +4513,9 @@ async function uploadInChunks(file, data, btn, fileIndex) {
 }
     function handleServiceDetailChange() {
         const detailValue = document.getElementById('service_detail').value;
-        if (!detailValue) return;
+        if (!detailValue || detailValue === currentServiceDetail) return;
 
-        if (currentServiceDetail && currentServiceDetail !== detailValue) {
+        if (currentServiceDetail) {
             resetFormValues(['brand', 'service_item', 'service_detail']);
             currentModel = ''; hideAllCards(true);
         }
@@ -4737,6 +4737,8 @@ async function uploadInChunks(file, data, btn, fileIndex) {
             ]);
             }
         }
+
+        updateHeaterCalibrationCards();
     }
 
     function updateHeaterCalibrationCards(clearValues = false) {
@@ -6160,9 +6162,9 @@ async function uploadInChunks(file, data, btn, fileIndex) {
             textarea.style.opacity = '0';
             document.body.appendChild(textarea);
             textarea.select();
-            document.execCommand('copy');
+            const copied = document.execCommand('copy');
             document.body.removeChild(textarea);
-            return true;
+            return copied;
         } catch (err) {
             console.error('複製失敗:', err);
             return false;
